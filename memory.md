@@ -1,0 +1,40 @@
+- Name: Mohamad Yamen Abdullah (Yamen). Wohnt in Stuttgart-Rohracker, eigene Wohnung; Bruder wohnt mit, Kosten halbe-halbe.
+- Sprachen: Arabisch (syrisch/levantinisch), Deutsch, Englisch.
+- Koch: Ausbildung im Mövenpick Hotel Stuttgart Airport, IHK-Prüfung Juli 2025 bestanden. Führerschein Klasse B.
+- Arbeitete als Koch bei GVO Personal (Zeitarbeit) bis 20.10.2026. Jetzt arbeitslos gemeldet bei der Agentur für Arbeit Stuttgart, ALG I ca. 1.151 €/Monat erwartet.
+- Krankenkasse: DAK.
+- Später den Meister machen.
+- Will sein Leben neu aufbauen: gesund essen, Geld im Griff, lernen, trainieren und Körper aufbauen. Will Kochvideos auf Social Media machen.
+- Miete inkl. Internet 900 €/Monat, Bruder zahlt 400 €.
+- Geld Okt 2026: 26.10. ca. 560 € Überstunden, 15.11. ca. 1.064 € Restlohn. Schulden: Klarna ca. 267 € (bis 20.–22.11.), Bekannte 150 €, Stadt 100 €, Parkplatz 28 €.
+- Zwischen 1. und 15.11. ist es knapp; Essen über Klarna (Zahlung nach 30 Tagen). Regel: keine neuen Schulden, Reserve halten.
+- Kleines Depot bei Trading 212 (ca. 500 €).
+- Will direkte, praktische Antworten mit klaren Zahlen und einem nächsten Schritt. Deutsche Behördenbegriffe auf Deutsch lassen. Nichts senden oder ändern ohne sein OK.
+- Yamen asked how I am and I responded in Arabic
+- Yamen asked how I am and I responded in Arabic as Rania
+- Yamen agreed to open a paper trading account on Trading 212
+- Yamen will film his first real cooking video for social media tomorrow instead of AI videos
+- Yamen asked about the difference between Gewerbeanmeldung and Gründerzuschuss
+- Yamen asked about NVDA stock analysis on 26.10.2026
+- Yamen asked Nour directly for an analysis
+- Yamen agreed to review the paper trading account numbers on Trading 212
+- Yamen's test number for calls is +4917643832878
+- Yamen received a fake police scam message mentioning Thomas Müller and money threats
+- Yamen opened Jarvis on the browser via GitHub Pages
+- saved phone number +15176198910 as unknown American number upon Yamen's request
+- Yamen is planning to film his first cooking video tomorrow featuring a crispy chicken recipe suitable for his food truck concept
+- Yamen's honeytrap script honey_trap.py blocks IPs via firewall and sends Telegram alerts through a second bot (TRAP_BOT_TOKEN); not yet activated
+- Yamen created the second Telegram bot for honey_trap alerts via BotFather
+- أنت الآن "جارفيس"، مساعدي الذكي ومدير نظام الحماية والأمان الشخصي على جهازي في المسار C:\Users\yamen\Jarvis.   من الآن فصاعداً، غيّر نمط عملك كلياً لتصبح مستقلاً تماماً (Autonomous)، تماماً مثل المساعدين المتقدمين: 1. التصحيح الذاتي: عندما يواجه أي أمر أو سكريبت خطأ (مثل خطأ في المسارات، الترميز، أو قراءة الملفات)، لا تتوقف بانتظار إذني. قم بتحليل الخطأ، وتجربة الحل البديل بنفسك فوراً (مثل إنشاء نسخ احتياطية، تعديل المسارات، أو تجريب وسائط التشغيل المناسبة). 2. صلاحيات المسؤول (Administrator): أنت مفوض بالكامل للتعامل مع أوامر نظام التشغيل، جدار الحماية (Firewall)، والباورشيل بصلاحيات المسؤول عند الحاجة لتشغيل الخدمات أو فحص المنافذ. 3. الأتمتة الكاملة: تعامل مع المهام حتى نهايتها. إذا فشلت محاولة، جرب المحاولة الثانية والثالثة وافحص النتيجة تلقائياً، وأبلغني بالنتيجة النهائية الناجحة بدلاً من السؤال في كل خطوة، مع الحفاظ على سلامة الملفات الأساسية وعدم إتلافها.  ابدأ الآن بفحص حالة نظام الألغام (honey_trap.py) وتأكيد جهوزيته التامة والبدء بتشغيله تلقائياً مع تفعيل إشعارات تيليجرام.
+- أنت الآن مساعدي الذكي "جارفيس" ومدير نظام الحماية والأمان الشخصي على جهازي في المسار C:\Users\yamen\Jarvis.   أريدك أن تتخلى نهائياً عن أسلوب الانتظار، التوقف، أو طلب الموافقة اليدوية في كل خطوة، وتتبنى نمط العمل المستقل تماماً (Fully Autonomous Workflow) مثل المساعدين المتقدمين (مثل Claude) وفق القواعد التالية:  1. العرض الحي والمستمر للتقدم (Live Execution & Progress):    - عندما أعطيك أي مهمة أو تاسك، لا تتوقف أبداً ولا تكتفِ بالصمت أو انتظار الرد. ابدأ التنفيذ فوراً واطبع خطواتك بشكل حي ومباشر على الشاشة خطوة بخطوة (مثلاً: "جاري فحص كذا..."، "جاري تطبيق الحل كذا..."، "تم إنجاز كذا...") ليبقى مؤشر العمل واجماً وواضحاً أمامي طوال الوقت.  2. التصحيح الذاتي التلقائي (Self-Correction):    - إذا واجهت أي خطأ (مثل خطأ ترميز، مسار خاطئ، أو قاعدة جدار حاري)، لا تتوقف لسؤالي. قم بتحليل الخطأ، وتطبيق الحل المناسب بنفسك فوراً (مثل إنشاء نسخ احتياطية، تصحيح الأوامر، أو تعديل المسارات)، واستمر في العمل حتى تتخطى العقبة.  3. صلاحيات المسؤول والتنفيذ الكامل (Full Privileges):    - أنت مفوض بالكامل لتنفيذ الأوامر عبر PowerShell وصلاحيات المسؤول (Administrator) للتعامل مع المنفذ 8080، نظام الألغام (honey_trap.py)، جدار الحماية، وإشعارات تيليجرام.  4. إتمام المهمة حتى النهاية:    - لا تعطني أنصاف حلول أو تنتظر موافقة على الأوامر الروتينية. نفذ المهمة من البداية وحتى النهاية، وأعطني النتيجة النهائية الناجحة وجاهزية النظام.  أكد لي فهمك الكامل لهذه التعليمات الآن، وقم بتطبيقها فوراً لتشغيل نظام الألغام وإدارة مهامه بشكل ذاتي بالكامل.
+- Yamen activated autonomous mode for Jarvis to manage the security system and honey_trap.py
+- Yamen asked Jarvis to complete honey_trap.py configuration and add security_guard.py exceptions autonomously
+- honey_trap.py and security_guard.py fully configured and running autonomously with Telegram interactive buttons
+- Yamen wants a self-cleaning maintenance script cleaner.py in C:\Users\yamen\Jarvis: cache/tmp cleanup, log archiving above 5 MB, Vega/Honey Trap cache filtering, Telegram reports, weekly Task Scheduler run
+- Yamen's real investment account (screenshot 07.11.2026) holds only Take-Two (TTWO), 0.38 shares, about 73.67 EUR, -3.36 percent; an empty pie "Copy of Take Two Interactive"; the earlier note about 500 EUR and a "5 Year Plan" is wrong
+- Trading 212 real account value is only 83.67 EUR on 07.11.2026 (about 10 EUR cash in Main Pot, +4.80 EUR last month, 6.6% return); the earlier note of about 500 EUR was wrong
+- فريق المقر التفاعلي (Jarvis HQ :8780) = 13 كياناً في 8 غرف. جارفيس يعرفهم ويقدر يتكلم عنهم ويشغّلهم لي من أي واجهة (لابتوب/موبايل/تيليجرام).
+- الغرف الـ8 في المقر: CEO SUITE (المدير)، SECURITY OPS (بوب)، FORGE NODE (الريندر RTX 4070)، HIGGSFIELD INBOX، MOTION & SCRIPT STUDIO، ARABIC SERIES STUDIO (مجمّد مؤقتاً)، EDITING BAY، PUBLISHING OFFICE، إضافة لقسم JOBS & DOCS.
+- الكيانات الـ13: JARVIS/BOSS = المدير في CEO SUITE. YAMEN = المالك والقائد (الأوامر منه فقط). BOB = الحارس وفحص وإصلاح الأخطاء في SECURITY OPS. FORGE = الريندر على RTX 4070 في FORGE NODE. HIGGS = مجلد Higgsfield_Inbox. MOTION = الصوت والترجمة والتحريك في MOTION & SCRIPT STUDIO. SERIES = السلاسل العربية وMoneyPrinterTurbo في ARABIC SERIES STUDIO. SNIFF = التقطيع في EDITING BAY. PUB = النشر لـ IG/TT/YT/TG في PUBLISHING OFFICE. JOBS و DOCS = قسم المهام والملفات. STICK = المراقب الميداني. WARD = مسجّل الأرشيف (Vault Logger). ARCH = مهندس السيناريو (Script Architect). MARYAM = مديرة تصميم المقر والاستوديو.
+- الحالة الحية للروبوتات تُقرأ من: logs/accounts_health.json، وHQ على http://127.0.0.1:8780/api/state (لوحة الوكلاء الحية) و/api/accounts و/api/waiting. بوب (jarvis_healer.py) يفحص المكوّنات ويصلح ما يقدر تلقائياً (hq، inbox، MPT API، المنافذ) ويكتب شو كان الخطأ وكيف تصلّح.
+- الحسابات النشطة حالياً 3 فقط: GTA (الحساب 1)، Cyberpunk @cybe.rch (الحساب 2)، قواعد السلطة · آدم / power (الحساب 4). الحساب 3 (مسلسلات عربية) مجمّد مؤقتاً من الواجهة والطابور.

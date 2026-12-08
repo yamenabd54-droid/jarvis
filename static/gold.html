@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vega - Gold (XAU)</title>
+<style>
+  :root{--bg:#0a0e14;--panel:#121826;--line:#243049;--ink:#e9f0ff;--muted:#9fb2cc;--gold:#E6B800;--red:#ff5a5a;--green:#2ee6a6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Tahoma,sans-serif}
+  header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  header .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  header h1{font-size:1.05rem;margin:0;letter-spacing:.04em}
+  header .live{color:var(--gold);font-size:.78rem;border:1px solid var(--gold);border-radius:20px;padding:3px 10px;margin-inline-start:auto}
+  .wrap{display:grid;grid-template-columns:1fr;gap:14px;padding:14px}
+  @media(min-width:900px){.wrap{grid-template-columns:1fr 300px}}
+  .chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:520px}
+  .chart .tradingview-widget-container,.chart .tradingview-widget-container__widget{height:520px;width:100%}
+  .rules{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:.9rem;line-height:1.7}
+  .rules h2{margin:0 0 10px;font-size:.95rem;color:var(--gold)}
+  .rules ol{margin:0;padding-inline-start:20px;color:var(--muted)}
+  .rules li{margin-bottom:8px}
+  .rules b{color:var(--ink)}
+  .note{margin-top:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--red);color:#ffd4d4;font-size:.82rem;background:rgba(255,90,90,.08)}
+  footer{padding:10px 18px;color:var(--muted);font-size:.75rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot"></span>
+  <h1>Vega . Gold XAU/USD</h1>
+  <span class="live">TradingView Live</span>
+</header>
+
+<div class="wrap">
+  <div class="chart">
+    <!-- Official TradingView Advanced Chart widget -->
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+      {
+        "autosize": true,
+        "symbol": "OANDA:XAUUSD",
+        "interval": "60",
+        "timezone": "Europe/Berlin",
+        "theme": "dark",
+        "style": "1",
+        "locale": "ar",
+        "backgroundColor": "#121826",
+        "gridColor": "rgba(36,48,73,0.5)",
+        "hide_side_toolbar": false,
+        "allow_symbol_change": true,
+        "studies": ["STD;Average%True%Range", "STD;EMA"],
+        "support_host": "https://www.tradingview.com"
+      }
+      </script>
+    </div>
+  </div>
+
+  <aside class="rules">
+    <h2>قواعد المخاطرة الصارمة</h2>
+    <ol>
+      <li><b>وقف خسارة إجباري.</b> لا صفقة بدون stop-loss حقيقي.</li>
+      <li><b>مخاطرة 1% كحد.</b> لكل صفقة، وأبداً فوق 2% من رأس المال.</li>
+      <li><b>نسبة ربح/خسارة 2:1</b> كحد أدنى.</li>
+      <li><b>حجم الصفقة محسوب</b> بحيث وقف الخسارة يحدّ الخسارة بالضبط.</li>
+    </ol>
+    <p style="color:var(--muted);margin:12px 0 0">اسأل Vega بالشات: "فيغا، ذهب entry كذا و stop كذا ورأس مالي كذا" وبتحسب لك كل شي عبر أداة risk_plan.</p>
+    <div class="note">تحليل فقط. جارفيس ما بينفّذ أي أمر بيع أو شراء. إنت بتحط الصفقة ووقف الخسارة بإيدك عند البروكر.</div>
+  </aside>
+</div>
+
+<footer>Data by TradingView . Not financial advice</footer>
+</body>
+</html>

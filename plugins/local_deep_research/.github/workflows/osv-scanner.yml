@@ -1,0 +1,54 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+# OSV-Scanner for detecting vulnerabilities in dependencies.
+# Runs on PRs to catch vulnerable dependencies before merge (shift-left security).
+#
+# Reused by the release gate so each release gets a fresh dependency scan.
+#
+# For more examples and options, including how to ignore specific vulnerabilities,
+# see https://google.github.io/osv-scanner/github-action/
+
+name: OSV-Scanner
+
+on:
+  workflow_call:  # A fresh scan of the caller commit for release-gate.yml
+    inputs:
+      release_policy:
+        type: boolean
+        default: false
+    outputs:
+      release_deadline:
+        value: ${{ jobs.scan.outputs.release_deadline }}
+  pull_request:
+    branches: [ "main" ]
+  merge_group:
+    branches: [ "main" ]
+  schedule:
+    - cron: '39 12 * * 1'  # Weekly scan for newly disclosed CVEs
+  workflow_dispatch:
+
+# No concurrency group — intentionally omitted.
+# Previous attempt (#3554, reverted #3599) used cancel-in-progress which
+# killed in-progress PR runs before they produced useful results.
+# Future iteration could safely add concurrency for scheduled/push-only
+# triggers (where head_ref is empty and runs get unique groups).
+
+permissions: {}  # Minimal top-level for OSSF Scorecard Token-Permissions
+
+jobs:
+  scan:
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    uses: $/.github/workflows/osv-scan-reusable.yml
+    with:
+      release_policy: ${{ inputs.release_policy == true }}
+      ref: ${{ github.sha }}
+      # PRs and the merge queue fail only on findings they introduce. The
+      # release gate uses the finding age policy without a baseline. Weekly
+      # scans retain strict native finding exits.
+      baseline_parent: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}

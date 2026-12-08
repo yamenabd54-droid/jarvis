@@ -1,0 +1,37 @@
+name: Checkov IaC Security Scan
+
+on:
+  workflow_dispatch:
+  workflow_call:  # Called by release-gate.yml
+    inputs:
+      release_policy:
+        type: boolean
+        default: false
+    outputs:
+      release_deadline:
+        value: ${{ jobs.scan.outputs.retry == 'true' && jobs.retry.outputs.release_deadline || jobs.scan.outputs.release_deadline }}
+
+permissions: {}
+
+jobs:
+  scan:
+    uses: $/.github/workflows/checkov-scan.yml
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      allow-analysis-retry: true
+      release_policy: ${{ inputs.release_policy == true }}
+
+  # The official uploader permits one upload per tool/category per job.
+  # A fresh job retains that protection and gives a failed analysis one retry.
+  retry:
+    needs: scan
+    if: needs.scan.result == 'success' && needs.scan.outputs.retry == 'true'
+    uses: $/.github/workflows/checkov-scan.yml
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      allow-analysis-retry: false
+      release_policy: ${{ inputs.release_policy == true }}

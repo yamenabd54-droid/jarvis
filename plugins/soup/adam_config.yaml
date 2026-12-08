@@ -1,0 +1,27 @@
+# Soup fine-tune config for the "Adam" persona (channel: قواعد السلطة / power).
+# PREPARED only. Actual training runs on the PC RTX 4070 (RenderNode), not the laptop:
+#   1) on the PC, in this folder's venv:  pip install 'soup-cli[train]'   (pulls torch 2.6+ / CUDA)
+#   2) put the training pairs in ./data/adam_train.jsonl (alpaca format: instruction/input/output,
+#      Adam's cold authoritative Arabic voice - power, influence, psychology).
+#   3) soup train --config adam_config.yaml
+# Keep this on the PC's own copy; nothing from the laptop's .env, cookies or keys goes to the PC.
+base: Qwen/Qwen2.5-7B-Instruct
+task: sft
+
+data:
+  train: ./data/adam_train.jsonl
+  format: alpaca
+  val_split: 0.1
+  max_length: 2048
+
+training:
+  epochs: 3
+  lr: 2e-5
+  batch_size: auto
+  lora:
+    r: 64
+    alpha: 16
+    target_modules: auto
+  quantization: 4bit
+
+output: ./adam_model

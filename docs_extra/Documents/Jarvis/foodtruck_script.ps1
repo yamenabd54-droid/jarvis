@@ -1,0 +1,1 @@
+Write-Output "Welcome to your Foodtruck Project!"

@@ -1,0 +1,99 @@
+name: Update Pre-commit Hooks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * 5'   # every Friday at 08:00 UTC (day after NPM updates)
+
+permissions: {}  # Minimal top-level for OSSF Scorecard Token-Permissions
+
+jobs:
+  update:
+    name: 🪝 Update Pre-commit Hooks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Required for creating PRs
+      pull-requests: write  # Required for creating PRs
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - name: 📰 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: 📦 Install pre-commit-update
+        run: bash .github/scripts/install-precommit-update.sh
+
+      - name: 🔄 Update pre-commit hooks (stable versions only)
+        run: |
+          # pre-commit-update skips alpha/beta/rc versions by default
+          pre-commit-update
+
+      - name: 📝 Check for changes
+        id: verify-changed-files
+        run: |
+          if git diff --quiet .pre-commit-config.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes detected in .pre-commit-config.yaml"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Changes detected in .pre-commit-config.yaml"
+            echo "## Changes:" >> "$GITHUB_STEP_SUMMARY"
+            git diff .pre-commit-config.yaml >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 📝 Create pull request
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        if: steps.verify-changed-files.outputs.changed == 'true'
+        with:
+          branch: update-precommit-hooks-${{ github.run_number }}
+          title: 🤖 Update pre-commit hooks
+          body: |
+            This PR updates pre-commit hooks to their latest versions.
+
+            **Changes include:**
+            - Updated hook versions for better linting and bug fixes
+            - Ensures consistency with latest tool versions
+
+            This PR was created by the Pre-commit Update Bot.
+          sign-commits: true
+          add-paths: .pre-commit-config.yaml
+          commit-message: 🤖 Update pre-commit hooks
+          labels: maintenance
+          draft: false
+          base: main
+          reviewers: djpetti,HashedViking,LearningCircuit
+
+  request-ci:
+    name: Request dependency PR checks
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+      - name: Checkout workflow code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.workflow_sha }}
+      - name: Reconcile PR checks
+        uses: $/.github/actions/request-dependency-ci
+        with:
+          branch: update-precommit-hooks-${{ github.run_number }}
+          ecosystem: pre-commit
+          token: ${{ secrets.AUTO_MERGE_PAT_TOKEN }}

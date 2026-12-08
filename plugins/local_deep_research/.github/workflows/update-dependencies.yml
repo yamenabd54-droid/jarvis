@@ -1,0 +1,102 @@
+name: Update PDM dependencies
+on:
+  workflow_call:
+    inputs:
+      pdm_args:
+        description: Arguments to pass to pdm
+        type: string
+        default: ''
+    secrets:
+      AUTO_MERGE_PAT_TOKEN:
+        description: Automation token used to approve CI and request PR tests.
+        required: true
+  workflow_dispatch:
+    inputs:
+      pdm_args:
+        description: Arguments to pass to pdm lock
+        type: string
+        default: ''
+  schedule:
+    - cron: '0 8 * * 3'   # every Wednesday at 08:00 UTC
+
+permissions: {}  # Minimal top-level for OSSF Scorecard Token-Permissions
+
+jobs:
+  update:
+    name: 👛 Update with PDM
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Required for creating PRs
+      pull-requests: write  # Required for creating PRs
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - name: 📰 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+
+      - name: 📦 Setup PDM
+        uses: pdm-project/setup-pdm@544d7237314ee09c256785bd360f6b30add38b37 # v4.6
+        with:
+          # Pin to the floor of `requires-python` in pyproject.toml.
+          # Resolving on the lowest supported interpreter guarantees the
+          # chosen package versions are installable across the whole
+          # supported range. Resolving on a newer interpreter (e.g. 3.x)
+          # can pick packages that dropped support for the floor, producing
+          # a lockfile that fails `pdm lock --check` downstream (see #3480).
+          python-version: '3.12'
+          cache: true
+
+      - name: 👚 Update to latest compatible versions
+        env:
+          PDM_ARGS: ${{ inputs.pdm_args || '' }}
+        run: |
+          # Intentional word splitting for PDM args
+          # shellcheck disable=SC2086
+          pdm lock $PDM_ARGS
+
+      - name: 📝 Create pull request
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          branch: update-dependencies-${{ github.run_number }}
+          title: 🤖 Update dependencies
+          body: |
+            This PR updates dependencies to their latest compatible versions.
+            This PR was created by the PDM Update Bot.
+          sign-commits: true
+          add-paths: pdm.lock
+          commit-message: 🤖 Update dependencies
+          labels: maintenance
+          draft: false
+          base: main
+          reviewers: djpetti,HashedViking,LearningCircuit
+
+  request-ci:
+    name: Request dependency PR checks
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+      - name: Checkout workflow code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.workflow_sha }}
+      - name: Reconcile PR checks
+        uses: $/.github/actions/request-dependency-ci
+        with:
+          branch: update-dependencies-${{ github.run_number }}
+          ecosystem: pdm
+          token: ${{ secrets.AUTO_MERGE_PAT_TOKEN }}

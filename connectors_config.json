@@ -1,0 +1,17 @@
+{
+ "connectors": [
+  {
+   "name": "Higgsfield",
+   "kind": "inbox",
+   "mcp_url": "",
+   "cookie_path": "",
+   "tier_mode": "free_first",
+   "free_quota": null,
+   "free_used": 0,
+   "inbox_path": "C:\\Users\\yamen\\Jarvis\\Higgsfield_Inbox",
+   "status": "connected",
+   "checked": "2026-11-18 12:09:00",
+   "added": "2026-11-08 15:30:25"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+name: Fuzzing Tests
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'  # Weekly on Sunday at midnight
+  workflow_dispatch:  # Allow manual triggering
+  pull_request:
+    paths:
+      - 'tests/fuzz/**'
+      - 'src/local_deep_research/security/**'
+      - 'src/local_deep_research/utilities/**'
+      - 'requirements/bootstrap-ci.txt'
+      - '.github/workflows/fuzz.yml'
+
+# No concurrency group — intentionally omitted.
+# Previous attempt (#3554, reverted #3599) used cancel-in-progress which
+# killed in-progress PR runs before they produced useful results.
+# Future iteration could safely add concurrency for scheduled/push-only
+# triggers (where head_ref is empty and runs get unique groups).
+
+permissions: {}
+
+jobs:
+  fuzz-tests:
+    name: Hypothesis Fuzz Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Cache PDM dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/pdm
+            .venv
+          key: fuzz-pdm-${{ runner.os }}-${{ hashFiles('requirements/bootstrap-ci.txt') }}-${{ hashFiles('pdm.lock') }}
+          restore-keys: |
+            fuzz-pdm-${{ runner.os }}-${{ hashFiles('requirements/bootstrap-ci.txt') }}-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements/bootstrap-ci.txt
+          # Retry pdm install up to 3 times with backoff; fail the step if
+          # every attempt fails (the loop itself always ends with status 0).
+          installed=false
+          for i in 1 2 3; do
+            if pdm install --dev --no-editable; then
+              installed=true
+              break
+            fi
+            if [ "$i" -lt 3 ]; then
+              echo "Attempt $i failed, retrying in $((i * 10)) seconds..."
+              sleep $((i * 10))
+            fi
+          done
+          if [ "$installed" != true ]; then
+            echo "::error::pdm install failed after 3 attempts"
+            exit 1
+          fi
+
+      - name: Run fuzz tests
+        run: |
+          pdm run pytest tests/fuzz/ -v --tb=short \
+            --hypothesis-show-statistics \
+            --hypothesis-seed=0
+        env:
+          HYPOTHESIS_PROFILE: ci
+
+      - name: Run extended fuzz tests (scheduled only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          # Run with more examples for scheduled/manual runs
+          pdm run pytest tests/fuzz/ -v --tb=short \
+            --hypothesis-show-statistics \
+            -x  # Stop on first failure for investigation
+        env:
+          HYPOTHESIS_PROFILE: extended

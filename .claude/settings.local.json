@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__30656325-dde9-4bc8-aff0-3a2ec3d3f1b2__search_threads",
+      "PowerShell($j = Get-Content -Raw -Encoding UTF8 C:\\\\Users\\\\yamen\\\\Jarvis\\\\hud_feed.json | ConvertFrom-Json; \"mail=$\\($j.mail.Count\\) events=$\\($j.events.Count\\) rest=$\\($j.restCount\\)\")"
+    ]
+  }
+}

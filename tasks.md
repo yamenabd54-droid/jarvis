@@ -1,0 +1,11 @@
+- [x] Gesundheit: اتصل بدكتورة العيون لموعد إلك ولأمك وأبوك – 0711 333271 (الاثنين 8–12 و13–16) (due 2026-10-26)
+- [x] Geld: شوف إذا وصل تحويل الـ 45,5 ساعة زيادة (تقريباً 560 €)، وإذا لا ابعت لـ Marian (due 2026-10-26)
+- [x] Agentur: اسأل الـ Agentur عن الورقة اللي فيها الـ Kundennummer والـ QR
+- [x] Agentur: تأكد بالـ eServices إنه الـ Arbeitsbescheinigung (BEA) وصلت (due 2026-11-07)
+- [x] Geld: خلّي 49,94 € بالحساب لفاتورة Telekom (due 2026-10-30)
+- [x] Sicherheit: راجع أمان حساباتك (Google Cloud، تطبيق Cheaper Inference على GitHub، تسجيلات دخول جديدة)
+- [x] Post: انتبه للبريد – الـ Arbeitszeugnis جاي بالبوست
+- [x] Foodtruck: خطة الـ Foodtruck للـ IHK Starter Center (مشان الـ Gründungszuschuss)
+- [x] Versicherung: استنى رد DAK على التأمين وتغيير العنوان – 040 325 325 555
+- [x] Stocks & Trading: open a paper trading account
+- [x] AI Videos: جهّز فكرة ونصف فيديو الطبخ الأول عن وصفة برغر مميزة للـ Food Truck

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "foodtruck",
+    "name": "Food Truck",
+    "icon": "🚚",
+    "owner": "layla",
+    "match": ["Foodtruck", "Food Truck", "IHK", "Gruendungszuschuss", "Gründungszuschuss"],
+    "goal": "Halal food truck in Stuttgart: business plan for the IHK Starter Center, Gründungszuschuss, permits, truck, locations."
+  },
+  {
+    "id": "trading",
+    "name": "Stocks & Trading",
+    "icon": "📈",
+    "owner": "nour",
+    "match": ["Trading", "Aktien", "Stocks", "NVDA", "TTWO", "Krypto", "Crypto"],
+    "goal": "Learn and analyse stocks (NVIDIA, Take-Two/Rockstar ...) with a paper account first. Information and analysis only, every trade decided by Yamen."
+  },
+  {
+    "id": "aivideo",
+    "name": "AI Videos",
+    "icon": "🎬",
+    "owner": "maya",
+    "match": ["Video", "Videos", "YouTube", "TikTok", "Content"],
+    "goal": "Ideas, scripts and a posting plan for AI-made short videos. Publishing stays manual until Yamen approves an automation."
+  },
+  {
+    "id": "papers",
+    "name": "Papers & Offices",
+    "icon": "📄",
+    "owner": "rania",
+    "match": ["Agentur", "Post", "Versicherung", "DAK", "Geld", "Gesundheit", "Sicherheit", "Papiere"],
+    "goal": "Agentur für Arbeit, DAK, bills, letters and official papers: deadlines, drafts and checklists."
+  }
+]

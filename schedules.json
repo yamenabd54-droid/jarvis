@@ -1,0 +1,42 @@
+[
+    {
+        "id":  "lucy-morning",
+        "title":  "Good morning from Lucy",
+        "agent":  "lucy",
+        "time":  "09:00",
+        "days":  "daily",
+        "lang":  "ar",
+        "enabled":  true,
+        "prompt":  "Morning check-in: tell Yamen in 3 short sentences what matters today (open tasks, deadlines, appointments he told you about). Warm, short."
+    },
+    {
+        "id":  "maya-news",
+        "title":  "Stuttgart news",
+        "agent":  "maya",
+        "time":  "08:15",
+        "days":  "daily",
+        "lang":  "ar",
+        "enabled":  false,
+        "prompt":  "Morning news: use world_info and give the 3 most important headlines for Stuttgart / Baden-Wuerttemberg and Germany today, one short sentence each."
+    },
+    {
+        "id":  "nour-market",
+        "title":  "Market check",
+        "agent":  "nour",
+        "time":  "09:00",
+        "days":  "weekdays",
+        "lang":  "ar",
+        "enabled":  false,
+        "prompt":  "Short market check: use world_info for Bitcoin, gold and EUR/USD, 2 sentences, information only, no buy or sell advice."
+    },
+    {
+        "id":  "btc-move",
+        "title":  "Bitcoin moved a lot",
+        "agent":  "nour",
+        "type":  "crypto_move",
+        "coin":  "bitcoin",
+        "percent":  5,
+        "enabled":  false,
+        "call":  true
+    }
+]

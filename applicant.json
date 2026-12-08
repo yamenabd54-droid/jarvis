@@ -1,0 +1,23 @@
+{
+ "_note": "Deine Daten fuer Anschreiben und Lebenslauf. Leere Felder werden einfach weggelassen. Bitte Adresse, Telefon und Daten ergaenzen.",
+ "name": "Mohamad Yamen Abdullah",
+ "street": "",
+ "city": "Stuttgart-Rohracker",
+ "phone": "",
+ "email": "yamenabd54@gmail.com",
+ "birth": "",
+ "photo": "",
+ "headline": "Ausgebildeter Koch (IHK)",
+ "summary": "Ausgebildeter Koch mit IHK-Abschluss und Praxis in der Hotelküche und in verschiedenen Küchen in Stuttgart. Sauber nach HACCP, belastbar im Service und gern im Team.",
+ "experience": [
+  {"from": "", "to": "10/2026", "role": "Koch", "company": "GVO Personal, Stuttgart (Zeitarbeit, Einsatz in verschiedenen Küchen)", "points": ["Zubereitung von Speisen nach Rezeptur", "Mise en place und Arbeiten nach HACCP"]},
+  {"from": "", "to": "07/2025", "role": "Ausbildung zum Koch", "company": "Mövenpick Hotel Stuttgart Airport", "points": ["Alle Posten der Hotelküche", "Abschlussprüfung vor der IHK bestanden (07/2025)"]}
+ ],
+ "education": [
+  {"from": "", "to": "07/2025", "title": "Berufsausbildung Koch, IHK-Abschluss", "place": "Stuttgart"}
+ ],
+ "languages": ["Arabisch (Muttersprache)", "Deutsch", "Englisch"],
+ "skills": ["HACCP und Hygiene", "Halal-Küche", "Deutsche und internationale Küche", "Arbeiten im Team und unter Zeitdruck"],
+ "license": "Führerschein Klasse B",
+ "interests": ["Kochen und neue Rezepte", "Sport"]
+}

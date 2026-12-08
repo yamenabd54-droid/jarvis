@@ -1,0 +1,28 @@
+{
+  "names": {
+    "lucy":   ["lucy", "لوسي"],
+    "jarvis": ["jarvis", "جارفيس", "جارفس"],
+    "layla":  ["layla", "ليلى", "ليلي"],
+    "nour":   ["nour", "نور"],
+    "rania":  ["rania", "رانيا"],
+    "maya":   ["maya", "مايا", "ميا"],
+    "neo":    ["neo", "نيو", "نيووو"],
+    "trader": ["vega", "فيغا", "فيجا"]
+  },
+  "keywords": {
+    "layla":  ["foodtruck", "food truck", "ihk", "gründungszuschuss", "gruendungszuschuss", "businessplan", "menü", "menu", "rezept", "recipe", "kochen", "catering",
+               "فود ترك", "عربة", "عربية الأكل", "مطعم", "منيو", "وصفة", "طبخ", "خطة عمل"],
+    "nour":   ["aktie", "aktien", "stock", "stocks", "trading", "nvda", "ttwo", "nvidia", "bitcoin", "btc", "krypto", "crypto", "börse", "dax", "etf", "depot",
+               "سهم", "اسهم", "أسهم", "تداول", "بيتكوين", "كريبتو", "عملات رقمية", "بورصة", "استثمار"],
+    "trader": ["gold", "xau", "xauusd", "stop loss", "stop-loss", "stoploss", "risk management", "lot size", "position size", "take profit",
+               "ذهب", "الذهب", "دهب", "معادن", "وقف خسارة", "وقف الخسارة", "ستوب لوس", "ادارة المخاطر", "إدارة المخاطر", "حجم الصفقة", "جني ارباح", "جني الأرباح", "اونصة", "أونصة"],
+    "rania":  ["agentur für arbeit", "arbeitsagentur", "jobcenter", "dak", "versicherung", "antrag", "gesetz", "vertrag", "behörde", "formular", "politik", "anwalt", "kündigung", "law", "legal", "contract",
+               "قانون", "محامي", "عقد", "أوراق", "اوراق", "رسالة رسمية", "سياسة", "ضريبة", "تأمين", "معاملة", "دائرة"],
+    "maya":   ["news", "nachrichten", "video", "videos", "tiktok", "youtube", "reel", "reels", "script", "skript", "content", "x.com", "twitter",
+               "اخبار", "أخبار", "فيديو", "سكريبت", "محتوى", "تيك توك", "يوتيوب", "ريلز"],
+    "jarvis": ["öffne", "lautstärke", "volume", "screenshot", "timer", "musik", "spotify", "kamera", "camera", "open the", "open my",
+               "افتح", "فتحلي", "افتحلي", "علي الصوت", "وطي الصوت", "شاشة", "مؤقت", "موسيقى", "كاميرا", "سكرين"],
+    "neo":    ["hack", "hacker", "hacking", "cyber", "cybersecurity", "pentest", "penetration", "exploit", "ctf", "owasp", "nmap", "xss", "sql injection", "malware", "forensic", "firewall", "vulnerability", "payload", "burp", "kali", "metasploit", "reverse shell", "phishing", "encryption", "hash",
+               "هكر", "هاكر", "اختراق", "تهكير", "امن سيبراني", "أمن سيبراني", "سيبراني", "اختبار اختراق", "ثغرة", "ثغرات", "تشفير", "فيروس", "حماية", "اكسبلويت", "باي لود"]
+  }
+}

@@ -1,0 +1,265 @@
+{
+ "series": "corporate_grid_collapse",
+ "name": "The Corporate Grid Collapse",
+ "parts": [
+  {
+   "part": 1,
+   "title": "The Neural Implant",
+   "on_screen": "They track every thought. Today, I blocked them.",
+   "vo_hook": "They track every single thought you have. Today... I finally blocked them.",
+   "lore": "In 2050, the Mega-Corp owns your memories before you even experience them. I spent ten hard years building an underground neural firewall just to wipe my identity from their grid.",
+   "cta": "Once you disconnect, there's no going back. Hit follow to survive the descent.",
+   "caption": "Welcome to the dark side of the grid. The corporate era is ending. ⚡👁️",
+   "tags": [
+    "Cyberpunk",
+    "Dystopia",
+    "SciFi",
+    "TechNoir",
+    "AIControl",
+    "CyberChronos"
+   ],
+   "terms": [
+    "cyberpunk eye",
+    "cyberpunk city night",
+    "neon rain city",
+    "futuristic hud",
+    "drone night city"
+   ],
+   "bgm_prompt": "Dark synthwave, 85 BPM, minor key, slow sub-bass pulse, cold analog pads, heartbeat kick, distant police-radio static, tense and paranoid, instrumental, no vocals, builds slowly, ends on a reversed cymbal swell",
+   "sfx": "Glitch static burst, neural interface retract zap, heartbeat thump, drone flyby",
+   "bgm_file": "assets/bgm_cyber/part01.mp3"
+  },
+  {
+   "part": 2,
+   "title": "The Neon Rain",
+   "on_screen": "Sector 4 is bleeding neon.",
+   "vo_hook": "Sector 4 is bleeding neon.",
+   "lore": "Escaping the extraction squad meant jumping into the lower levels, where the acid rain dissolves metal and the corporate cops never dare to patrol.",
+   "cta": "Hide in the shadows or become data. Hit follow to survive the descent.",
+   "caption": "Below the billboards, the city eats its own.",
+   "tags": [
+    "CyberpunkCity",
+    "Underworld",
+    "SciFiArt",
+    "FutureNoir"
+   ],
+   "terms": [
+    "cyberpunk rain",
+    "neon city rain",
+    "cyberpunk street",
+    "futuristic city night",
+    "neon signs"
+   ],
+   "bgm_prompt": "Dystopian rain noir, 80 BPM, deep drone bass, detuned Blade Runner style brass pads, metallic drips, acid rain hiss texture, melancholic, instrumental, no vocals, loopable",
+   "sfx": "Heavy acid rain on metal, sizzling corrosion, distant siren, deep whoosh dive",
+   "bgm_file": "assets/bgm_cyber/part02.mp3"
+  },
+  {
+   "part": 3,
+   "title": "The Black Market Fixer",
+   "on_screen": "Buying illegal upgrades from a synthetic doc.",
+   "vo_hook": "Buying illegal upgrades from a synthetic doc.",
+   "lore": "To survive the Corp's tracking drones, I needed an illegal hardware swap: replacing my standard-issue biometric hand with military-grade carbon fiber.",
+   "cta": "Upgrade or be deleted. Follow at cyber chronos AI for more underworld tech.",
+   "caption": "Every upgrade has a price. Some cost your name.",
+   "tags": [
+    "CyberpunkGear",
+    "Augmented",
+    "TechUnderground",
+    "SciFi"
+   ],
+   "terms": [
+    "cyborg hand",
+    "robotic arm sparks",
+    "cyberpunk workshop",
+    "neon alley",
+    "futuristic lab"
+   ],
+   "bgm_prompt": "Industrial cyberpunk, 95 BPM, gritty distorted bassline, mechanical servo clicks and welding sizzle as percussion, dark underground workshop vibe, instrumental, no vocals",
+   "sfx": "Welding torch sizzle, servo motor whirr, carbon-fiber snap, electric hum",
+   "bgm_file": "assets/bgm_cyber/part03.mp3"
+  },
+  {
+   "part": 4,
+   "title": "The Rogue AI",
+   "on_screen": "I found an AI that remembers humanity.",
+   "vo_hook": "I found an AI that remembers humanity.",
+   "lore": "Deep inside an abandoned server farm, I woke up an outlawed artificial intelligence. An AI that claims the Mega-Corp didn't build us. It harvested us.",
+   "cta": "The truth is hidden in the source code. Follow at cyber chronos AI.",
+   "caption": "It was never supposed to wake up.",
+   "tags": [
+    "RogueAI",
+    "CyberpunkLore",
+    "ArtificialIntelligence",
+    "SciFiShorts"
+   ],
+   "terms": [
+    "binary code",
+    "artificial intelligence face",
+    "server room dark",
+    "glitch screen",
+    "digital face"
+   ],
+   "bgm_prompt": "Eerie AI ambient, 70 BPM, glassy granular textures, corrupted digital choir pad, sparse sub hits, bit-crushed whispers, unsettling and curious, instrumental, no vocals",
+   "sfx": "CRT monitor buzz, corrupted digital scream, server fans, data crackle",
+   "bgm_file": "assets/bgm_cyber/part04.mp3"
+  },
+  {
+   "part": 5,
+   "title": "The Synthetic Grid",
+   "on_screen": "Tapping into the global data stream.",
+   "vo_hook": "Tapping into the global data stream.",
+   "lore": "Using the rogue AI's access codes, we tapped directly into the Corp's primary data pipeline, and exposed their secret continent-wide mind-control broadcast.",
+   "cta": "See the system for what it really is. Hit follow.",
+   "caption": "The signal was always there. Now we can see it.",
+   "tags": [
+    "DataStream",
+    "CyberpunkHacker",
+    "Netrunner",
+    "FutureTech"
+   ],
+   "terms": [
+    "fiber optic light",
+    "data stream",
+    "cyberpunk hacker",
+    "digital network",
+    "neon cables"
+   ],
+   "bgm_prompt": "Netrunner darksynth, 110 BPM, arpeggiated pulsing synth, sidechained bass, data-stream glitch fills, rising tension, hypnotic, instrumental, no vocals",
+   "sfx": "Fiber-optic surge, data stream warble, electrical crackle, low broadcast tone",
+   "bgm_file": "assets/bgm_cyber/part05.mp3"
+  },
+  {
+   "part": 6,
+   "title": "The Corp Enforcers",
+   "on_screen": "The extraction squad found my safehouse.",
+   "vo_hook": "The extraction squad found my safehouse.",
+   "lore": "Security forces traced our ping across the network. No negotiations, no warnings. Just automated execution protocols, deployed directly to my door.",
+   "cta": "Run fast or get reformatted. Follow at cyber chronos AI.",
+   "caption": "They don't knock. They reformat.",
+   "tags": [
+    "CyberpunkAction",
+    "Enforcers",
+    "SciFiChase",
+    "Survival"
+   ],
+   "terms": [
+    "dark corridor smoke",
+    "cyberpunk soldier",
+    "red laser dark",
+    "futuristic police",
+    "smoke silhouette"
+   ],
+   "bgm_prompt": "Aggressive cyberpunk chase, 128 BPM, distorted reese bass, heavy industrial drums, alarm sirens, metallic boot-step hits, high adrenaline, instrumental, no vocals",
+   "sfx": "Heavy metallic footsteps, smoke hiss, tactical visor beep, door breach slam",
+   "bgm_file": "assets/bgm_cyber/part06.mp3"
+  },
+  {
+   "part": 7,
+   "title": "The Rooftop Escape",
+   "on_screen": "Jumping across the edge of the megacity.",
+   "vo_hook": "Jumping across the edge of the megacity.",
+   "lore": "With corporate bullets tearing through the air, my only option was a blind jump toward the lower orbital transport lines. Gravity is the only thing the Corp hasn't privatized yet.",
+   "cta": "Defy the gravity of the system. Follow at cyber chronos AI.",
+   "caption": "One jump. No safety net. No signal.",
+   "tags": [
+    "RooftopRun",
+    "CyberpunkVisuals",
+    "ActionReel",
+    "Dystopia"
+   ],
+   "terms": [
+    "cyberpunk rooftop",
+    "futuristic city aerial",
+    "neon skyline night",
+    "parkour night",
+    "flying car city"
+   ],
+   "bgm_prompt": "Epic darksynth action, 140 BPM, driving octave bass, huge gated drums, wind rush and falling whoosh at the drop, heroic but desperate, instrumental, no vocals",
+   "sfx": "Wind rush, glass shatter, bullet whizz, landing impact thud",
+   "bgm_file": "assets/bgm_cyber/part07.mp3"
+  },
+  {
+   "part": 8,
+   "title": "The Resistance Network",
+   "on_screen": "Entering the underground resistance base.",
+   "vo_hook": "Entering the underground resistance base.",
+   "lore": "I wasn't the only one fighting back. Deep beneath the concrete ruins, an entire network of disconnected humans is planning a complete system wipe.",
+   "cta": "Join the resistance before the system locks you out. Follow at cyber chronos AI.",
+   "caption": "Disconnected. Organized. Ready.",
+   "tags": [
+    "Resistance",
+    "CyberpunkRebellion",
+    "Netrunners",
+    "Revolt"
+   ],
+   "terms": [
+    "hacker room screens",
+    "underground bunker",
+    "cyberpunk hideout",
+    "control room dark",
+    "neon computers"
+   ],
+   "bgm_prompt": "Resistance anthem, 90 BPM, low cinematic drums, warm but gritty analog synth lead, crowd murmur ambience, hopeful dark tone, slow build, instrumental, no vocals",
+   "sfx": "Vault door hydraulic hiss, keyboard clatter, radio chatter, bunker reverb",
+   "bgm_file": "assets/bgm_cyber/part08.mp3"
+  },
+  {
+   "part": 9,
+   "title": "The Virus Upload",
+   "on_screen": "Uploading the virus into the main core.",
+   "vo_hook": "Uploading the virus into the main core.",
+   "lore": "We integrated the rogue AI's payload into the main transmission tower. One click, and the mind-control signal across the entire continent will be permanently fried.",
+   "cta": "The final countdown has begun. Hit follow for the climax.",
+   "caption": "99 percent. One click left.",
+   "tags": [
+    "VirusUpload",
+    "CyberpunkClimax",
+    "TechWar",
+    "SystemCrash"
+   ],
+   "terms": [
+    "loading bar hologram",
+    "digital countdown",
+    "hologram interface",
+    "glitch red",
+    "transmission tower night"
+   ],
+   "bgm_prompt": "Climax countdown, 120 BPM, ticking hi-hats, rising Shepard-tone riser, pounding sub, glitch stutters, unbearable tension that cuts to silence at the end, instrumental, no vocals",
+   "sfx": "Button slam click, loading beeps, rising alarm, power surge zap",
+   "bgm_file": "assets/bgm_cyber/part09.mp3"
+  },
+  {
+   "part": 10,
+   "title": "System Reboot",
+   "on_screen": "The lights went out. For the first time, we saw the stars.",
+   "vo_hook": "The lights went out. For the first time, we saw the stars.",
+   "lore": "The virus worked. The Mega-Corp's grid collapsed, releasing millions from digital slavery. The corporate era is over, and the real human story begins.",
+   "cta": "We broke the simulation. Follow at cyber chronos AI for the next timeline.",
+   "caption": "The grid is dead. Look up.",
+   "tags": [
+    "CyberpunkEnding",
+    "Freedom",
+    "AlternateFuture",
+    "SciFiMasterpiece"
+   ],
+   "terms": [
+    "city blackout night",
+    "starry sky timelapse",
+    "milky way",
+    "city lights off",
+    "night sky stars"
+   ],
+   "bgm_prompt": "Post-collapse ambient, 60 BPM, soft analog pads, power-down hum then silence, gentle piano and wide reverb, starry and hopeful, emotional release, instrumental, no vocals",
+   "sfx": "City-wide power down, electrical hum fading to silence, night crickets, soft wind",
+   "bgm_file": "assets/bgm_cyber/part10.mp3"
+  }
+ ],
+ "visual_standards": {
+  "style_suffix": "Unreal Engine 5 render, volumetric lighting, anamorphic lens, cinematic color grading, 8k, photorealistic, 9:16 vertical",
+  "camera_rule": "camera always moving: tracking shot, orbit, dive, push-in or crane; never a static or locked-off shot",
+  "negative": "static shot, locked-off camera, still image, slideshow, text artifacts, watermark, logo distortion, extra fingers, deformed hands, blurry face, cartoon, anime, low resolution, overexposed, flat lighting, horizontal 16:9 framing, Arabic script",
+  "export": "1080x1920, 60 fps, 14 Mbps H.264 High, AAC 320k 48 kHz",
+  "subtitles": "Arial Black, white, black outline + drop shadow, keywords electric cyan with violet neon glow"
+ }
+}

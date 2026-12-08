@@ -1,0 +1,468 @@
+"""soup loop — CLI-first data flywheel (v0.58.0 capstone).
+
+Subcommands:
+
+    soup loop init <served-model> --eval <suite> --baseline <ref>
+    soup loop status
+    soup loop watch [--detach] [--max-iterations N]
+    soup loop pause
+    soup loop resume
+    soup loop canary <new-adapter> --traffic 5% [--autoroll-on-regress]
+    soup loop replay <iteration-id>
+
+State lives in ``.soup/loop.yaml``; per-iteration artifacts under
+``.soup-loops/<iteration-id>/iteration.json``. Both paths are cwd-
+contained + symlink-rejected (TOCTOU defence — matches v0.33.0 / v0.43.0
+/ v0.55.0 / v0.56.0 / v0.57.0 policy).
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import uuid
+from dataclasses import replace
+from datetime import datetime, timezone
+from typing import Optional
+
+import typer
+from rich.console import Console
+from rich.markup import escape
+from rich.panel import Panel
+from rich.table import Table
+
+from soup_cli.utils.canary_router import CanaryPolicy
+from soup_cli.utils.loop_budget import (
+    parse_budget_string,
+    reset_daily_counter_if_new_day,
+    reset_monthly_spend_if_new_month,
+)
+from soup_cli.utils.loop_daemon import WatchConfig, watch
+from soup_cli.utils.loop_iteration import list_iterations, read_iteration
+from soup_cli.utils.loop_state import (
+    LoopState,
+    init_state,
+    read_state,
+    write_state,
+)
+from soup_cli.utils.terminal import for_terminal
+
+app = typer.Typer(
+    name="loop",
+    help="Data flywheel: traces -> pairs -> train -> gate -> deploy.",
+    no_args_is_help=True,
+)
+console = Console()
+
+
+def _safe_read() -> LoopState:
+    try:
+        return read_state()
+    except FileNotFoundError as exc:
+        console.print(
+            f"[red]No loop state found.[/] Run [bold]soup loop init[/] first."
+            f"\n  detail: {escape(str(exc))}"
+        )
+        raise typer.Exit(code=2)
+    except (ValueError, TypeError) as exc:
+        console.print(f"[red]loop state invalid:[/] {escape(str(exc))}")
+        raise typer.Exit(code=2)
+
+
+@app.command("init")
+def init_cmd(
+    served_model: str = typer.Argument(..., help="Served model id (e.g. registry://abc12)."),
+    eval_suite: str = typer.Option(..., "--eval", help="Eval suite path or registry ref."),
+    baseline: str = typer.Option(..., "--baseline", help="Baseline registry id or file."),
+    monthly_budget: Optional[str] = typer.Option(
+        None, "--monthly-budget", help="Monthly USD cap (e.g. 50usd, 100)."
+    ),
+    max_runs_per_day: Optional[int] = typer.Option(
+        None, "--max-runs-per-day", help="Cap on iteration starts per UTC day."
+    ),
+    pre_wired: bool = typer.Option(
+        False, "--pre-wired",
+        help=(
+            "Use the pre-wired harvest/train/gate/deploy stages "
+            "(utils/loop_stages.py) on watch instead of no-op stubs (v0.71.4)."
+        ),
+    ),
+    thumbs_db: Optional[str] = typer.Option(
+        None, "--thumbs-db",
+        help=(
+            "Local-RL SQLite written by `soup serve --record-thumbs`; the "
+            "pre-wired harvest turns its thumbs into preference pairs. Must "
+            "stay under cwd. SOUP_LOOP_THUMBS_DB overrides it."
+        ),
+    ),
+    force: bool = typer.Option(False, "--force", help="Overwrite existing loop.yaml."),
+) -> None:
+    """Create the .soup/loop.yaml control file (one-time setup)."""
+    budget_usd: Optional[float] = None
+    if monthly_budget is not None:
+        try:
+            budget_usd = parse_budget_string(monthly_budget)
+        except (TypeError, ValueError) as exc:
+            console.print(f"[red]invalid --monthly-budget:[/] {escape(str(exc))}")
+            raise typer.Exit(code=2)
+    if max_runs_per_day is not None and (
+        isinstance(max_runs_per_day, bool) or max_runs_per_day < 1
+    ):
+        console.print("[red]--max-runs-per-day must be a positive int[/]")
+        raise typer.Exit(code=2)
+    if thumbs_db is not None:
+        from soup_cli.utils.local_rl import validate_db_path
+
+        try:
+            validate_db_path(thumbs_db)
+        except (TypeError, ValueError) as exc:
+            console.print(f"[red]invalid --thumbs-db:[/] {for_terminal(exc)}")
+            raise typer.Exit(code=2)
+    try:
+        state, path = init_state(
+            served_model=served_model,
+            eval_suite=eval_suite,
+            baseline=baseline,
+            monthly_budget_usd=budget_usd,
+            max_runs_per_day=max_runs_per_day,
+            pre_wired=pre_wired,
+            thumbs_db=thumbs_db,
+            force=force,
+        )
+    except (FileExistsError, FileNotFoundError, TypeError, ValueError) as exc:
+        console.print(f"[red]init failed:[/] {escape(str(exc))}")
+        raise typer.Exit(code=2)
+    console.print(
+        Panel.fit(
+            f"loop state created at [bold]{escape(os.path.relpath(path))}[/]\n"
+            f"served_model: [bold]{escape(state.served_model)}[/]\n"
+            f"eval_suite:   [bold]{escape(state.eval_suite)}[/]\n"
+            f"baseline:     [bold]{escape(state.baseline)}[/]",
+            title="soup loop init",
+        )
+    )
+
+
+@app.command("status")
+def status_cmd() -> None:
+    """Show counters and current status."""
+    state = _safe_read()
+    # Show the spend and run count the next iteration will see (#2390): run_once resets both
+    # from the saved last_run_date, so between iterations the stored values can be a past
+    # month's or day's. One clock read for both, as in run_once; loop.yaml is not written.
+    now = datetime.now(timezone.utc)
+    try:
+        spent = reset_monthly_spend_if_new_month(
+            state.spent_this_month_usd, state.last_run_date, now=now
+        )
+        runs_today, _ = reset_daily_counter_if_new_day(
+            state.runs_today, state.last_run_date, now=now
+        )
+    except ValueError as exc:
+        console.print(f"[red]loop state invalid:[/] {escape(str(exc))}")
+        raise typer.Exit(code=2)
+    table = Table(title="soup loop status", show_header=False)
+    table.add_column("field", style="bold")
+    table.add_column("value")
+    table.add_row("status", f"[bold]{escape(state.status)}[/]")
+    table.add_row("served_model", escape(state.served_model))
+    table.add_row("eval_suite", escape(state.eval_suite))
+    table.add_row("baseline", escape(state.baseline))
+    table.add_row("pre_wired", "yes" if state.pre_wired else "no")
+    table.add_row("traces_collected", str(state.traces_collected))
+    table.add_row("pairs_distilled", str(state.pairs_distilled))
+    table.add_row("runs_gated", str(state.runs_gated))
+    table.add_row("adapters_shipped", str(state.adapters_shipped))
+    table.add_row("iteration_count", str(state.iteration_count))
+    if state.canary_active:
+        table.add_row(
+            "canary",
+            f"{escape(state.canary_active)} @ "
+            f"{state.canary_traffic_pct or 0:.1f}%",
+        )
+    if state.monthly_budget_usd is not None:
+        table.add_row(
+            "budget",
+            f"${spent:.2f} / ${state.monthly_budget_usd:.2f}",
+        )
+    if state.max_runs_per_day is not None:
+        table.add_row(
+            "runs_today",
+            f"{runs_today} / {state.max_runs_per_day}",
+        )
+    console.print(table)
+
+
+@app.command("pause")
+def pause_cmd() -> None:
+    """Pause the watch daemon at the next iteration boundary."""
+    state = _safe_read()
+    if state.status == "stopped":
+        console.print("[yellow]loop is already stopped[/]")
+        raise typer.Exit(code=0)
+    state = state.with_status("paused")
+    write_state(state)
+    console.print("[green]loop paused[/]")
+
+
+@app.command("resume")
+def resume_cmd() -> None:
+    """Resume a paused loop (next watch iteration picks up automatically)."""
+    state = _safe_read()
+    if state.status != "paused":
+        console.print(f"[yellow]loop is {state.status}, not paused[/]")
+        raise typer.Exit(code=0)
+    state = state.with_status("running")
+    write_state(state)
+    console.print("[green]loop resumed[/]")
+
+
+@app.command("watch")
+def watch_cmd(
+    foreground: bool = typer.Option(
+        False,
+        "--foreground",
+        help="Run in foreground (default).",
+    ),
+    detach: bool = typer.Option(
+        False,
+        "--detach",
+        help="Spawn a background subprocess running --foreground.",
+    ),
+    max_iterations: Optional[int] = typer.Option(
+        None,
+        "--max-iterations",
+        help="Stop after N iterations (test/demo use).",
+    ),
+    poll_interval: float = typer.Option(
+        60.0, "--poll-interval", help="Seconds between iterations [1, 3600]."
+    ),
+    pre_wired: bool = typer.Option(
+        False, "--pre-wired",
+        help="Force the pre-wired production stages even if loop.yaml didn't set it.",
+    ),
+    pack_cans: bool = typer.Option(
+        False, "--pack-cans",
+        help="Pack each iteration as a v0.26 Soup Can + Registry entry (v0.71.4).",
+    ),
+    tool_auth_token: Optional[str] = typer.Option(
+        None,
+        "--tool-auth-token",
+        envvar="SOUP_TOOL_AUTH_TOKEN",
+        help=(
+            "The soup serve --tool-auth-token value, sent as a Bearer token when the "
+            "deploy stage activates an adapter. Defaults to $SOUP_TOOL_AUTH_TOKEN, "
+            "which keeps it out of the shell history."
+        ),
+    ),
+) -> None:
+    """Run the harvest → train → gate → deploy daemon."""
+    if detach and foreground:
+        console.print("[red]--detach and --foreground are mutually exclusive[/]")
+        raise typer.Exit(code=2)
+    state = _safe_read()  # ensure state exists before forking
+    if tool_auth_token:
+        # The deploy stage reads the token from the environment, as it reads
+        # SOUP_LOOP_SERVE_ENDPOINT; a --detach child inherits it from there
+        # rather than from argv, where any local user could read it (#1139).
+        from soup_cli.utils.loop_stages import TOOL_AUTH_TOKEN_ENV
+
+        os.environ[TOOL_AUTH_TOKEN_ENV] = tool_auth_token
+    if pre_wired or state.pre_wired:
+        # #1440: a configured thumbs database the harvest would refuse stops the
+        # watch here, before it starts or detaches, instead of mid-iteration.
+        from soup_cli.utils.loop_stages import checked_thumbs_db
+
+        try:
+            checked_thumbs_db(state)
+        except ValueError as exc:
+            console.print(f"[red]invalid thumbs database:[/] {for_terminal(exc)}")
+            raise typer.Exit(code=2)
+    elif os.environ.get("SOUP_LOOP_THUMBS_DB") or state.thumbs_db:
+        console.print(
+            "[yellow]warning:[/] a thumbs database is configured but the stub stages "
+            "never read it; run `soup loop watch --pre-wired` to harvest it"
+        )
+    if detach:
+        # #1808: the child validates these in WatchConfig.__post_init__ and exits
+        # 2 with its output on /dev/null, while the parent printed "watch
+        # detached". Run the same checks here, before anything is spawned.
+        try:
+            WatchConfig(poll_interval_sec=poll_interval, max_iterations=max_iterations)
+        except (TypeError, ValueError) as exc:
+            console.print(f"[red]invalid watch config:[/] {escape(str(exc))}")
+            raise typer.Exit(code=2)
+        argv = [
+            sys.executable,
+            "-m",
+            "soup_cli.cli",
+            "loop",
+            "watch",
+            "--foreground",
+            "--poll-interval",
+            str(poll_interval),
+        ]
+        if max_iterations is not None:
+            argv.extend(["--max-iterations", str(max_iterations)])
+        if pre_wired:
+            argv.append("--pre-wired")
+        if pack_cans:
+            argv.append("--pack-cans")
+        proc = subprocess.Popen(  # noqa: S603 — argv is internal, no shell
+            argv,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            close_fds=True,
+        )
+        console.print(f"[green]watch detached[/] pid={proc.pid}")
+        return
+    use_prewired = pre_wired or state.pre_wired
+    base_model = (
+        state.served_model
+        if state.served_model and not state.served_model.startswith("registry://")
+        else "unknown"
+    )
+    try:
+        if use_prewired:
+            from soup_cli.utils.loop_stages import build_prewired_watch_config
+
+            cfg = build_prewired_watch_config(
+                poll_interval_sec=float(poll_interval),
+                max_iterations=max_iterations,
+                pack_iterations=pack_cans,
+                served_model=state.served_model,
+                base_model=base_model,
+            )
+        else:
+            cfg = WatchConfig(
+                poll_interval_sec=float(poll_interval),
+                max_iterations=max_iterations,
+                pack_iterations=pack_cans,
+                served_model=state.served_model,
+                base_model=base_model,
+            )
+    except (TypeError, ValueError) as exc:
+        console.print(f"[red]invalid watch config:[/] {escape(str(exc))}")
+        raise typer.Exit(code=2)
+    final_state, ran = watch(cfg)
+    console.print(
+        f"[green]watch exited[/] iterations={ran} status={escape(final_state.status)}"
+    )
+
+
+@app.command("canary")
+def canary_cmd(
+    new_adapter: str = typer.Argument(..., help="Adapter id/path to canary."),
+    traffic: str = typer.Option(
+        "5%", "--traffic", help='Traffic share, e.g. "5%" or "5".'
+    ),
+    autoroll_on_regress: bool = typer.Option(
+        True,
+        "--autoroll-on-regress/--no-autoroll-on-regress",
+        help="Roll back automatically on MAJOR verdict.",
+    ),
+) -> None:
+    """Promote ``new_adapter`` as the canary with a traffic split."""
+    pct = _parse_traffic(traffic)
+    state = _safe_read()
+    # CanaryPolicy validates name shape + cross-fields; reuse here so the
+    # state file can never disagree with the live router schema.
+    try:
+        policy = CanaryPolicy(
+            stable=state.served_model,
+            canary=new_adapter,
+            traffic_pct=pct,
+        )
+    except (TypeError, ValueError) as exc:
+        console.print(f"[red]invalid canary policy:[/] {escape(str(exc))}")
+        raise typer.Exit(code=2)
+    # ``write_state`` refreshes updated_at on every persist, so we
+    # explicitly route through replace() rather than mutate in place.
+    new_state = replace(
+        state,
+        canary_active=policy.canary,
+        canary_traffic_pct=policy.traffic_pct,
+        canary_autoroll_on_regress=autoroll_on_regress,
+        canary_rollout_id=uuid.uuid4().hex,
+    )
+    write_state(new_state)
+    # Reload so the in-memory value reflects the persisted updated_at.
+    new_state = read_state()
+    console.print(
+        f"[green]canary set:[/] {escape(policy.canary or '')} @ "
+        f"{policy.traffic_pct:.1f}% (autoroll={autoroll_on_regress})"
+    )
+
+
+@app.command("replay")
+def replay_cmd(
+    iteration_id: Optional[str] = typer.Argument(
+        None, help="Iteration id (omit to list all)."
+    ),
+    extract: Optional[str] = typer.Option(
+        None, "--extract",
+        help="Extract the iteration's .can to this directory for a what-if re-run (v0.71.4).",
+    ),
+) -> None:
+    """Replay a recorded loop iteration manifest."""
+    if iteration_id is None:
+        ids = list_iterations()
+        if not ids:
+            console.print("[yellow]no iterations recorded yet[/]")
+            return
+        console.print("\n".join(escape(i) for i in ids))
+        return
+    try:
+        record = read_iteration(iteration_id)
+    except (FileNotFoundError, TypeError, ValueError) as exc:
+        console.print(f"[red]replay failed:[/] {escape(str(exc))}")
+        raise typer.Exit(code=2)
+
+    if extract is not None:
+        from soup_cli.cans.unpack import extract_can
+        from soup_cli.utils.paths import enforce_under_cwd_and_no_symlink
+
+        can_path = os.path.join(".soup-loops", iteration_id, "iteration.can")
+        if not os.path.isfile(can_path):
+            console.print(
+                f"[red]no .can for {escape(iteration_id)} "
+                "(was it run with `watch --pack-cans`?)[/]"
+            )
+            raise typer.Exit(code=1)
+        try:
+            enforce_under_cwd_and_no_symlink(extract, "extract")
+            dest = extract_can(can_path, extract)
+        except (FileNotFoundError, ValueError, TypeError) as exc:
+            console.print(f"[red]extract failed:[/] {escape(str(exc))}")
+            raise typer.Exit(code=2)
+        console.print(
+            f"[green]extracted {escape(iteration_id)} -> {escape(str(dest))}[/]"
+        )
+        return
+
+    table = Table(title=f"replay {escape(record.iteration_id)}", show_header=False)
+    table.add_column("field", style="bold")
+    table.add_column("value")
+    for k, v in record.to_dict().items():
+        table.add_row(escape(str(k)), escape(str(v)))
+    console.print(table)
+
+
+def _parse_traffic(raw: str) -> float:
+    """Parse ``"5%"`` / ``"5"`` / ``"  5.5 %"`` into a percent float."""
+    if not isinstance(raw, str):
+        console.print(f"[red]--traffic must be a string, got {type(raw).__name__}[/]")
+        raise typer.Exit(code=2)
+    txt = raw.strip()
+    if txt.endswith("%"):
+        txt = txt[:-1].strip()
+    try:
+        pct = float(txt)
+    except ValueError:
+        console.print(f"[red]invalid --traffic:[/] {escape(raw)}")
+        raise typer.Exit(code=2)
+    if not (0.0 <= pct <= 100.0):
+        console.print("[red]--traffic must be in [0, 100][/]")
+        raise typer.Exit(code=2)
+    return pct

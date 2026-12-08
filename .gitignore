@@ -1,0 +1,33 @@
+﻿# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.env.bak*
+*token*.txt
+.jarvis_token
+session_*.json
+client_secret*.json
+service_account*.json
+passwords.txt
+
+# Browser profiles & auth caches
+*browser-profile*/
+edge-profile/
+deal-browser-profile/
+
+# Python / Node / OS / Build caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+build/
+.pytest_cache/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+*.mp4
+*.mov
+*.mkv

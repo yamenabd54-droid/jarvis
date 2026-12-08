@@ -1,0 +1,86 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Harfoush covers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@700;800&display=swap">
+<style>
+html,body{margin:0;background:#fff}
+svg{display:block;width:1200px;height:1200px}
+</style>
+<svg id="s" viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const C = {red:'#EF5B3F', sun:'#FFC23D', olive:'#5BA341', sky:'#2E9BD6', plum:'#8B5CC4', pink:'#F28DB2'};
+const tint = {[C.red]:'#FDE3DC',[C.sun]:'#FFF2CC',[C.olive]:'#E2F1DA',[C.sky]:'#DCEFFA',[C.plum]:'#ECE2F7',[C.pink]:'#FCE4EE'};
+const P = {
+  alif:   {t:'ألف باء حرفوش', g:'أ', bg:C.sun, f:C.red, age:'٣–٦ سنوات'},
+  nums:   {t:'أرقام حرفوش ١–٢٠', g:'٣', bg:C.sky, f:C.sun, age:'٣–٦ سنوات'},
+  forms:  {t:'حروفي بأشكالها', g:'ـعـ', bg:C.olive, f:C.sun, age:'٥–٧ سنوات'},
+  trace:  {t:'تتبّع واكتب', g:'ب', bg:C.plum, f:C.sun, age:'٤–٧ سنوات', dashed:true},
+  animals:{t:'حيوانات من الألف إلى الياء', g:'ز', bg:C.red, f:C.olive, age:'٣–٧ سنوات'},
+  market: {t:'سوق الخضرة', g:'٥', bg:C.olive, f:C.red, age:'٣–٦ سنوات'},
+  name:   {t:'كتابي باسمي', g:'م', bg:C.pink, f:C.sky, age:'٣–٨ سنوات', sub:'اسم طفلك على الغلاف'},
+  eid:    {t:'رمضان والعيد', g:'ع', bg:C.plum, f:C.sun, age:'٣–٨ سنوات'},
+  city:   {t:'حرفوش في المدينة', g:'س', bg:C.sky, f:C.red, age:'٤–٧ سنوات'},
+  box:    {t:'صندوق حرفوش الكبير', g:'أ١', bg:C.sun, f:C.plum, age:'٣ كتب معاً'}
+};
+const ink = '#2A2140';
+const F = 'Lalezar,Tajawal,sans-serif';
+
+function book(p, x, y, w, h){
+  const big = p.g.length > 1 ? 300 : 420;
+  const dash = p.dashed ? `stroke-dasharray="3 26" stroke-linecap="round" stroke-width="16"` : `stroke-width="12"`;
+  const cy = y + h*0.60;
+  const tSize = p.t.length > 16 ? 60 : 78;
+  return `
+  <g>
+    <rect x="${x+18}" y="${y+22}" width="${w}" height="${h}" rx="22" fill="${ink}" opacity=".18"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="${p.bg}" stroke="${ink}" stroke-width="8"/>
+    <rect x="${x+w-46}" y="${y}" width="46" height="${h}" fill="${ink}" opacity=".14"/>
+    <line x1="${x+w-46}" y1="${y+4}" x2="${x+w-46}" y2="${y+h-4}" stroke="${ink}" stroke-width="4" opacity=".5"/>
+    <text x="${x+(w-46)/2}" y="${y+120}" text-anchor="middle" font-family="${F}" font-size="${tSize}" fill="#fff" stroke="${ink}" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${p.t}</text>
+    ${p.sub ? `<text x="${x+(w-46)/2}" y="${y+180}" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="34" fill="${ink}">${p.sub}</text>` : ''}
+    <rect x="${x+60}" y="${y+210}" width="${w-166}" height="${h-370}" rx="30" fill="#FFFEF8" stroke="${ink}" stroke-width="6"/>
+    ${[...Array(9)].map((_,i)=>`<line x1="${x+64}" x2="${x+w-110}" y1="${y+262+i*52}" y2="${y+262+i*52}" stroke="#DCE9F6" stroke-width="3"/>`).join('')}
+    <g class="glyph" data-cy="${y+210+(h-370)/2}">
+      <clipPath id="half-${x}"><rect class="clipr" x="0" y="0" width="1200" height="1200"/></clipPath>
+      <text x="${x+(w-46)/2}" y="${cy}" text-anchor="middle" font-family="${F}" font-size="${big}" fill="${p.f}" clip-path="url(#half-${x})">${p.g}</text>
+      <text class="outline" x="${x+(w-46)/2}" y="${cy}" text-anchor="middle" font-family="${F}" font-size="${big}" fill="none" stroke="${ink}" stroke-linejoin="round" ${dash}>${p.g}</text>
+    </g>
+    <rect x="${x+60}" y="${y+h-125}" width="210" height="70" rx="35" fill="#fff" stroke="${ink}" stroke-width="5"/>
+    <text x="${x+165}" y="${y+h-78}" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="32" fill="${ink}">${p.age}</text>
+    <text x="${x+w-90}" y="${y+h-70}" text-anchor="end" font-family="${F}" font-size="56" fill="${ink}">حرفوش</text>
+  </g>`;
+}
+function crayon(x, y, rot, col){
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">
+    <rect x="0" y="0" width="230" height="44" rx="8" fill="${col}" stroke="${ink}" stroke-width="5"/>
+    <path d="M230 0 L290 22 L230 44Z" fill="${col}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="40" x2="40" y1="0" y2="44" stroke="${ink}" stroke-width="4"/><line x1="190" x2="190" y1="0" y2="44" stroke="${ink}" stroke-width="4"/>
+  </g>`;
+}
+function render(id){
+  const p = P[id];
+  const dots = [[110,140,22],[1080,170,14],[1050,1050,26],[150,1060,16],[600,70,12],[1110,640,12]]
+    .map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.bg}" opacity=".55"/>`).join('');
+  let body;
+  if (id === 'box') {
+    body = book(P.trace, 330, 150, 620, 820) + book(P.nums, 260, 200, 620, 820) + book(P.alif, 190, 250, 680, 880);
+  } else {
+    body = book(p, 230, 110, 740, 980);
+  }
+  document.getElementById('s').innerHTML =
+    `<rect width="1200" height="1200" fill="${tint[p.bg]}"/>${dots}` + body +
+    crayon(1035, 1160, -84, C.red) + crayon(1120, 1150, -96, C.sky);
+  // centre each glyph in its paper panel, then colour only its lower half
+  document.querySelectorAll('.glyph').forEach(g => {
+    const b = g.querySelector('.outline').getBBox();
+    const dy = +g.dataset.cy - (b.y + b.height / 2);
+    g.querySelectorAll('text').forEach(t => t.setAttribute('y', +t.getAttribute('y') + dy));
+    g.querySelector('.clipr').setAttribute('y', b.y + dy + b.height * 0.5);
+  });
+}
+document.fonts.load('80px Lalezar').then(() => document.fonts.load('800 32px Tajawal')).then(() => {
+  render(location.hash.slice(1) || 'alif');
+  document.title = 'ready';
+});
+window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+</script>
